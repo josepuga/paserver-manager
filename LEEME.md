@@ -8,7 +8,7 @@ Gestor gráfico de Linux para la utilidad **PAServer de Embarcadero-Delphi** que
 
 ## Instalación
 
-- Descargar el AppImage de xxxxx
+- Descargar el AppImage de [Releases](https://github.com/josepuga/paserver-manager/releases)
 - Dependiendo de la distro es posible ejecutarlo haciendole click desde el navegador de archivos. No obstante, el método consola nunca falla.
   - Darle permisos de ejecutable:
 

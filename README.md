@@ -8,7 +8,7 @@ Linux graphical manager for the **Embarcadero-Delphi PAServer** utility that all
 
 ## Installation
 
-- Download the AppImage from xxxxx
+- Download the AppImage from [Releases](https://github.com/josepuga/paserver-manager/releases)
 - Depending on the distro, it is possible to run it by clicking from the file browser. However, the console method never fails.
   - Give it executable permissions:
 
