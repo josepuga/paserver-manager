@@ -1,0 +1,148 @@
+object FormInstallServer: TFormInstallServer
+  Left = 344
+  Height = 455
+  Top = 30
+  Width = 467
+  BorderStyle = bsDialog
+  Caption = 'Install PAServer'
+  ClientHeight = 455
+  ClientWidth = 467
+  LCLVersion = '4.99.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object GroupBox1: TGroupBox
+    Left = 8
+    Height = 168
+    Top = 8
+    Width = 448
+    ClientHeight = 165
+    ClientWidth = 444
+    TabOrder = 0
+    object SpeedButtonFinalPath: TSpeedButton
+      Left = 370
+      Height = 34
+      Top = 121
+      Width = 24
+      AutoSize = True
+      Caption = '...'
+      OnClick = SpeedButtonFinalPathClick
+    end
+    object EditFinalPath: TEdit
+      Left = 16
+      Height = 37
+      Top = 118
+      Width = 337
+      ReadOnly = True
+      TabOrder = 0
+      Text = 'EditFinalPath'
+      OnChange = EditFinalPathChange
+    end
+    object LabelInfoServerPath: TLabel
+      Left = 4
+      Height = 72
+      Top = 8
+      Width = 428
+      AutoSize = False
+      Caption = 'Select the directory where PAServer for Delphi %s will be installed. Note that later on, %s will be added to the path.'
+      WordWrap = True
+    end
+    object LabelWarningExists: TLabel
+      Left = 16
+      Height = 24
+      Top = 90
+      Width = 376
+      AutoSize = False
+      Caption = 'Warning: Directory already exists!.'
+      Font.Color = clRed
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object GroupBox2: TGroupBox
+    Left = 8
+    Height = 136
+    Top = 182
+    Width = 448
+    ClientHeight = 133
+    ClientWidth = 444
+    TabOrder = 1
+    object LabelInfoScratchPath: TLabel
+      Left = 4
+      Height = 84
+      Top = 6
+      Width = 420
+      AutoSize = False
+      Caption = 'You can optionally choose another path as Scratch directory. The default path is $HOME/PAServer/scratch-dir. If you are not sure, leave it blank.'
+      WordWrap = True
+    end
+    object EditScratchPath: TEdit
+      Left = 14
+      Height = 37
+      Top = 89
+      Width = 337
+      ReadOnly = True
+      TabOrder = 0
+      Text = 'EditScratchPath'
+    end
+    object SpeedButtonScratchPath: TSpeedButton
+      Left = 368
+      Height = 34
+      Top = 92
+      Width = 24
+      AutoSize = True
+      Caption = '...'
+      OnClick = SpeedButtonScratchPathClick
+    end
+  end
+  object ButtonInstall: TButton
+    Left = 381
+    Height = 33
+    Top = 386
+    Width = 75
+    AutoSize = True
+    Caption = '&Install'
+    TabOrder = 2
+    OnClick = ButtonInstallClick
+  end
+  object ButtonCancel: TButton
+    Left = 267
+    Height = 33
+    Top = 386
+    Width = 79
+    AutoSize = True
+    Caption = '&Cancel'
+    Enabled = False
+    TabOrder = 3
+    OnClick = ButtonCancelClick
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 28
+    Top = 427
+    Width = 467
+    Panels = <>
+  end
+  object ProgressBar1: TProgressBar
+    Left = 23
+    Height = 45
+    Top = 326
+    Width = 377
+    ParentFont = False
+    TabOrder = 5
+  end
+  object StaticTextProgress: TStaticText
+    Left = 391
+    Height = 17
+    Top = 339
+    Width = 65
+    Alignment = taRightJustify
+    Caption = '0 %'
+    TabOrder = 6
+  end
+  object SelectDirectoryDialog1: TSelectDirectoryDialog
+    Options = [ofFileMustExist, ofEnableSizing, ofViewDetail]
+    Left = 96
+    Top = 360
+  end
+end

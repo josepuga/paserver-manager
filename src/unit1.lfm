@@ -1,0 +1,301 @@
+object Form1: TForm1
+  Left = 103
+  Height = 485
+  Top = 30
+  Width = 467
+  BorderStyle = bsSingle
+  Caption = 'PAServer Manager'
+  ClientHeight = 485
+  ClientWidth = 467
+  Position = poMainFormCenter
+  LCLVersion = '4.99.0.0'
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object GroupBoxPassword: TGroupBox
+    Left = 7
+    Height = 120
+    Top = 222
+    Width = 450
+    Caption = 'Password:'
+    ClientHeight = 89
+    ClientWidth = 444
+    TabOrder = 0
+    object RadioBtnUsePassword: TRadioButton
+      Left = 14
+      Height = 29
+      Top = 8
+      Width = 106
+      Caption = 'Password:'
+      TabOrder = 0
+    end
+    object RadioBtnUseFilePassword: TRadioButton
+      Left = 14
+      Height = 29
+      Top = 51
+      Width = 88
+      Caption = 'Use file:'
+      Enabled = False
+      TabOrder = 1
+    end
+    object EditPassword: TEdit
+      Left = 111
+      Height = 31
+      Top = 2
+      Width = 101
+      TabOrder = 2
+      Text = 'EditPassword'
+    end
+    object SpeedButtonFilePassword: TSpeedButton
+      Left = 409
+      Height = 34
+      Top = 45
+      Width = 24
+      AutoSize = True
+      Caption = '...'
+      Enabled = False
+      OnClick = SpeedButtonFilePasswordClick
+    end
+    object EditFilePassword: TEdit
+      Left = 111
+      Height = 31
+      Top = 45
+      Width = 281
+      Enabled = False
+      TabOrder = 3
+      Text = 'EditFilePassword'
+    end
+    object ButtonSavePasswordToFile: TButton
+      Left = 236
+      Height = 33
+      Top = 6
+      Width = 114
+      AutoSize = True
+      Caption = 'Save to file...'
+      Enabled = False
+      TabOrder = 4
+    end
+  end
+  object GroupBoxPath: TGroupBox
+    Left = 8
+    Height = 121
+    Top = 351
+    Width = 449
+    Caption = 'Paths:'
+    ClientHeight = 90
+    ClientWidth = 443
+    TabOrder = 1
+    object Label2: TLabel
+      Left = 13
+      Height = 24
+      Top = 14
+      Width = 84
+      Caption = 'Server dir.:'
+    end
+    object EditServerPath: TEdit
+      Left = 112
+      Height = 31
+      Top = 4
+      Width = 279
+      TabOrder = 0
+      Text = 'EditServerPath'
+    end
+    object Label3: TLabel
+      Left = 14
+      Height = 24
+      Top = 58
+      Width = 83
+      Caption = 'Scrath dir.:'
+    end
+    object EditScratchPath: TEdit
+      Left = 112
+      Height = 31
+      Top = 48
+      Width = 279
+      TabOrder = 1
+      Text = 'EditScratchPath'
+    end
+    object SpeedButtonScrathPath: TSpeedButton
+      Left = 408
+      Height = 34
+      Top = 48
+      Width = 24
+      AutoSize = True
+      Caption = '...'
+      OnClick = SpeedButtonScrathPathClick
+    end
+    object SpeedButtonServerPath: TSpeedButton
+      Left = 408
+      Height = 34
+      Top = 8
+      Width = 24
+      AutoSize = True
+      Caption = '...'
+      OnClick = SpeedButtonServerPathClick
+    end
+  end
+  object GroupBoxPort: TGroupBox
+    Left = 8
+    Height = 81
+    Top = 130
+    Width = 449
+    Caption = 'Port'
+    ClientHeight = 50
+    ClientWidth = 443
+    TabOrder = 2
+    object Label1: TLabel
+      Left = 14
+      Height = 24
+      Top = 22
+      Width = 107
+      Caption = '1025 - 65535:'
+    end
+    object SpinEditExPort: TSpinEditEx
+      Left = 110
+      Height = 32
+      Top = 8
+      Width = 103
+      AutoSize = False
+      MaxLength = 0
+      NumbersOnly = True
+      TabOrder = 0
+      MaxValue = 65535
+      MinValue = 1025
+      NullValue = 0
+      Value = 1025
+    end
+    object ButtonResetPort: TButton
+      Left = 235
+      Height = 33
+      Top = 12
+      Width = 140
+      AutoSize = True
+      Caption = 'Reset to default'
+      TabOrder = 1
+      OnClick = ButtonResetPortClick
+    end
+  end
+  object GroupBoxProfiles: TGroupBox
+    Left = 8
+    Height = 80
+    Top = 40
+    Width = 449
+    Caption = 'Profiles (versions):'
+    ClientHeight = 49
+    ClientWidth = 443
+    TabOrder = 3
+    object Label4: TLabel
+      Left = 13
+      Height = 24
+      Top = 19
+      Width = 88
+      Caption = 'Delphi ver.:'
+    end
+    object ComboBoxProfiles: TComboBox
+      Left = 110
+      Height = 32
+      Top = 6
+      Width = 100
+      ItemHeight = 24
+      ReadOnly = True
+      TabOrder = 0
+      Text = 'ComboBoxProfiles'
+      OnChange = ComboBoxProfilesChange
+    end
+    object ButtonInstallVersion: TButton
+      Left = 235
+      Height = 33
+      Top = 6
+      Width = 139
+      AutoSize = True
+      Caption = 'Install version...'
+      TabOrder = 1
+      OnClick = ButtonInstallVersionClick
+    end
+  end
+  object StaticTextServerStatus: TStaticText
+    Left = 205
+    Height = 17
+    Top = 9
+    Width = 272
+    Caption = 'Stopped'
+    TabOrder = 4
+  end
+  object ToolBar1: TToolBar
+    Left = 0
+    Height = 34
+    Top = 0
+    Width = 467
+    AutoSize = True
+    ButtonHeight = 32
+    ButtonWidth = 32
+    Caption = 'ToolBar1'
+    ShowCaptions = True
+    TabOrder = 5
+    object ToolButton4: TToolButton
+      Left = 1
+      Height = 32
+      Top = 2
+      Caption = 'ToolButton4'
+      Style = tbsSeparator
+    end
+    object ToolButtonStart: TToolButton
+      Left = 9
+      Top = 2
+      Caption = '▶'
+      OnClick = ToolButtonStartClick
+    end
+    object ToolButtonStop: TToolButton
+      Left = 41
+      Top = 2
+      Caption = '⏹'
+      Enabled = False
+      OnClick = ToolButtonStopClick
+    end
+    object ToolButton1: TToolButton
+      Left = 73
+      Height = 32
+      Top = 2
+      Caption = 'ToolButton1'
+      Style = tbsDivider
+    end
+    object ToolButton2: TToolButton
+      Left = 78
+      Height = 32
+      Top = 2
+      Caption = 'ToolButton2'
+      Style = tbsSeparator
+    end
+    object ToolButtonAbout: TToolButton
+      Left = 86
+      Top = 2
+      Caption = '🛈'
+      OnClick = ToolButtonAboutClick
+    end
+    object ToolButton3: TToolButton
+      Left = 118
+      Height = 32
+      Top = 2
+      Caption = 'ToolButton3'
+      Style = tbsSeparator
+    end
+  end
+  object LabelServerStatus: TLabel
+    Left = 141
+    Height = 24
+    Top = 8
+    Width = 55
+    Caption = 'Status:'
+  end
+  object SaveDialog1: TSaveDialog
+    Left = 48
+    Top = 48
+  end
+  object SelectDirectoryDialog1: TSelectDirectoryDialog
+    InitialDir = '~'
+    Options = [ofFileMustExist, ofEnableSizing, ofViewDetail]
+    Left = 80
+    Top = 48
+  end
+end
